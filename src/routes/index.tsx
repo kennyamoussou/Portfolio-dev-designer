@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useState } from "react";
+import { loadProjects } from "@/data/projects";
 import { THEME } from "@/data/site";
 import { logoSvg } from "@/lib/logo";
 
@@ -34,7 +35,8 @@ function applyTheme() {
   icon.rel = "icon";
   icon.type = "image/svg+xml";
   icon.href =
-    "data:image/svg+xml," + encodeURIComponent(logoSvg("#0e0e0e", "#f2f2f2", THEME.accent ?? "#f2f2f2"));
+    "data:image/svg+xml," +
+    encodeURIComponent(logoSvg("#f2f2f2", "#0e0e0e", THEME.accent ?? "#0e0e0e"));
   if (!THEME.accent) return;
   const root = document.documentElement.style;
   root.setProperty("--color-accent", THEME.accent);
@@ -46,7 +48,16 @@ function Index() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     applyTheme();
-    setReady(true);
+    let cancelled = false;
+    // Never block the page for long: if Supabase is slow or down, the built-in
+    // projects are displayed instead.
+    const timeout = new Promise<void>((resolve) => window.setTimeout(resolve, 4000));
+    Promise.race([loadProjects(), timeout]).finally(() => {
+      if (!cancelled) setReady(true);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
   if (!ready) return <div className="min-h-screen bg-ink" />;
   return (

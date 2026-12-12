@@ -191,7 +191,7 @@ export default function PhotographyHero({
 
 			{/* Title */}
 			<div
-				className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center mix-blend-difference"
+				className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center text-white mix-blend-difference"
 				style={{ transform: 'translateY(calc(var(--exit, 0) * -12vh))' }}
 			>
 				<DecodeText
@@ -228,29 +228,29 @@ export default function PhotographyHero({
 					out={leaving}
 					delay={900}
 					duration={1400}
-					className="mt-8 block max-w-md text-[13px] leading-relaxed text-paper/70 md:mt-10"
+					className="mt-8 block max-w-md text-[13px] leading-relaxed text-white/70 md:mt-10"
 				/>
 			</div>
 
 			{/* Frame corners */}
 			<div aria-hidden="true" className="pointer-events-none absolute inset-x-4 bottom-4 top-20 z-10 md:inset-x-6 md:bottom-6 md:top-26">
-				<span className="absolute left-0 top-0 h-3 w-3 border-l border-t border-paper/50" />
-				<span className="absolute right-0 top-0 h-3 w-3 border-r border-t border-paper/50" />
-				<span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-paper/50" />
-				<span className="absolute bottom-0 right-0 h-3 w-3 border-b border-r border-paper/50" />
+				<span className="absolute left-0 top-0 h-3 w-3 border-l border-t border-white/50" />
+				<span className="absolute right-0 top-0 h-3 w-3 border-r border-t border-white/50" />
+				<span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-white/50" />
+				<span className="absolute bottom-0 right-0 h-3 w-3 border-b border-r border-white/50" />
 			</div>
 
 			{/* Intro progress */}
 			<div
 				className={cn(
-					'absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-6 px-8 pb-9 text-[11px] uppercase tracking-[0.2em] transition-opacity duration-400 md:px-12 md:pb-10',
+					'absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-6 px-8 pb-9 text-[11px] uppercase tracking-[0.2em] text-white transition-opacity duration-400 md:px-12 md:pb-10',
 					phase === 'intro' ? 'opacity-100' : 'opacity-0'
 				)}
 			>
 				<div className="flex flex-col gap-3">
 					<span className="tabular-nums">
 						Frame {String(shown).padStart(2, '0')}
-						<span className="text-stone">
+						<span className="text-white/50">
 							{' '}/ {INTRO_LENGTH} · {toBinary(shown)}
 						</span>
 					</span>
@@ -259,13 +259,13 @@ export default function PhotographyHero({
 							<span
 								key={i}
 								className={cn(
-									'h-2 w-2 border border-paper/60 transition-colors duration-300',
+									'h-2 w-2 border border-white/60 transition-colors duration-300',
 									i < shown && 'border-accent bg-accent'
 								)}
 							/>
 						))}
 					</div>
-					<span className="hidden text-stone md:inline">Scroll ↓ pour accélérer</span>
+					<span className="hidden text-white/50 md:inline">Scroll ↓ pour accélérer</span>
 				</div>
 
 				<button

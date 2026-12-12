@@ -1,38 +1,70 @@
-import projectsData from './projects.json';
+import projectsData from "./projects.json";
 
 export interface ProjectImage {
-	/** Site path (/projects/assets/…) or full URL. */
-	src: string;
-	alt: string;
-	/** Gallery only: a photo (default), an uploaded video, or a YouTube / Vimeo player URL */
-	type?: 'image' | 'video' | 'embed';
-	/** Pixel size of the file (cover only), so the grid keeps its proportions. */
-	width?: number;
-	height?: number;
+  /** Site path (/projects/assets/…) or full URL. */
+  src: string;
+  alt: string;
+  /** Gallery only: a photo (default), an uploaded video, or a YouTube / Vimeo player URL */
+  type?: "image" | "video" | "embed";
+  /** Pixel size of the file (cover only), so the grid keeps its proportions. */
+  width?: number;
+  height?: number;
 }
 
 export interface Project {
-	slug: string;
-	title: string;
-	category: string;
-	/** Optional — shown only when filled in. */
-	year: number | null;
-	/** Extra info (Lieu, Client…) — only the ones filled in, in the configured order. */
-	details: { label: string; value: string }[];
-	summary: string;
-	description: string[];
-	cover: ProjectImage;
-	gallery: ProjectImage[];
+  slug: string;
+  title: string;
+  category: string;
+  /** Optional — shown only when filled in. */
+  year: number | null;
+  /** Extra info (Lieu, Client…) — only the ones filled in, in the configured order. */
+  details: { label: string; value: string }[];
+  summary: string;
+  description: string[];
+  cover: ProjectImage;
+  gallery: ProjectImage[];
 }
 
 /**
- * The projects are edited in the "Projets Atelier Lumen" artifact and
- * written to projects.json by scripts/apply-projects.mjs — don't edit the
- * JSON by hand, publish from the artifact instead.
+ * The example projects shipped with the template. They are used as-is until
+ * Supabase is configured, and stay available in the admin panel through the
+ * "Importer les projets d'exemple" button.
  */
-export const projects = projectsData as Project[];
+export const demoProjects = projectsData as Project[];
+
+/**
+ * Projects rendered by the site. `loadProjects()` replaces the contents of this
+ * array (in place, so components keep the same reference) right before the
+ * client-only portfolio mounts.
+ */
+export const projects: Project[] = [...demoProjects];
+
+export type ProjectsSource = "demo" | "supabase";
+
+let source: ProjectsSource = "demo";
+
+/** Where the currently rendered projects come from. */
+export const getProjectsSource = (): ProjectsSource => source;
+
+/**
+ * Loads the projects stored in Supabase. When the project is not configured,
+ * when the table is still empty, or when Supabase is unreachable, the built-in
+ * examples stay in place so the site is never empty.
+ */
+export async function loadProjects(): Promise<void> {
+  const env = import.meta.env;
+  if (!env.VITE_SUPABASE_URL || !env.VITE_SUPABASE_ANON_KEY) return;
+  try {
+    const { listPublishedProjects } = await import("@/lib/projects-repository");
+    const stored = await listPublishedProjects();
+    if (stored.length === 0) return;
+    projects.splice(0, projects.length, ...stored);
+    source = "supabase";
+  } catch (error) {
+    console.warn("Supabase est injoignable : les projets d'exemple sont affichés.", error);
+  }
+}
 
 /** Unsplash images accept a width; local files are served as they are. */
 export const imageUrl = (src: string, width = 1400) =>
-	src.includes('images.unsplash.com') ? src.replace(/([?&])w=\d+/, `$1w=${width}`) : src;
-
+  src.includes("images.unsplash.com") ? src.replace(/([?&])w=\d+/, `$1w=${width}`) : src;

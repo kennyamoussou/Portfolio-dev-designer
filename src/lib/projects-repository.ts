@@ -1,0 +1,167 @@
+import demoProjectsData from "@/data/projects.json";
+import type { Project, ProjectImage } from "@/data/projects";
+import {
+  draftToRow,
+  rowToDraft,
+  rowToProject,
+  slugify,
+  type ProjectDraft,
+  type ProjectRow,
+} from "@/lib/project-utils";
+import { getSupabase } from "@/lib/supabase";
+
+export const PROJECT_IMAGES_BUCKET = "projects";
+
+function client() {
+  const supabase = getSupabase();
+  if (!supabase) throw new Error("Supabase n'est pas configuré sur ce site.");
+  return supabase;
+}
+
+function toUserError(error: { code?: string; message: string }): Error {
+  if (error.code === "23505") {
+    return new Error(
+      "Ce slug est déjà utilisé par un autre projet. Choisissez-en un autre (ou modifiez le titre).",
+    );
+  }
+  if (error.code === "42501" || /row-level security/i.test(error.message)) {
+    return new Error(
+      "Action refusée : ce compte n'a pas les droits d'administration. Vérifiez votre email dans la table public.admins (voir supabase/setup.sql).",
+    );
+  }
+  return new Error(error.message);
+}
+
+/** Projects displayed on the public site (published only). */
+export async function listPublishedProjects(): Promise<Project[]> {
+  const { data, error } = await client()
+    .from("projects")
+    .select("*")
+    .eq("published", true)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+  if (error) throw toUserError(error);
+  return ((data ?? []) as ProjectRow[]).map(rowToProject);
+}
+
+/** Every project, drafts included, for the admin panel. */
+export async function listProjectsForAdmin(): Promise<ProjectDraft[]> {
+  const { data, error } = await client()
+    .from("projects")
+    .select("*")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+  if (error) throw toUserError(error);
+  return ((data ?? []) as ProjectRow[]).map(rowToDraft);
+}
+
+async function nextSortOrder(): Promise<number> {
+  const { data } = await client()
+    .from("projects")
+    .select("sort_order")
+    .order("sort_order", { ascending: false })
+    .limit(1);
+  const last = (data as { sort_order: number | null }[] | null)?.[0]?.sort_order ?? 0;
+  return last + 10;
+}
+
+export async function createProject(draft: ProjectDraft): Promise<void> {
+  const supabase = client();
+  const payload = draftToRow({
+    ...draft,
+    sortOrder: draft.sortOrder || (await nextSortOrder()),
+  });
+  const { error } = await supabase.from("projects").insert(payload);
+  if (error) throw toUserError(error);
+}
+
+export async function updateProject(id: string, draft: ProjectDraft): Promise<void> {
+  const { error } = await client().from("projects").update(draftToRow(draft)).eq("id", id);
+  if (error) throw toUserError(error);
+}
+
+export async function deleteProject(id: string): Promise<void> {
+  const { error } = await client().from("projects").delete().eq("id", id);
+  if (error) throw toUserError(error);
+}
+
+export async function setProjectPublished(id: string, published: boolean): Promise<void> {
+  const { error } = await client().from("projects").update({ published }).eq("id", id);
+  if (error) throw toUserError(error);
+}
+
+export async function saveProjectOrder(items: { id: string; sortOrder: number }[]): Promise<void> {
+  const supabase = client();
+  const results = await Promise.all(
+    items.map((item) =>
+      supabase.from("projects").update({ sort_order: item.sortOrder }).eq("id", item.id),
+    ),
+  );
+  const failed = results.find((result) => result.error)?.error;
+  if (failed) throw toUserError(failed);
+}
+
+/** Uploads a project photo or video to the public "projects" storage bucket. */
+export async function uploadProjectImage(file: File, slug: string): Promise<ProjectImage> {
+  const supabase = client();
+  const extension = file.name.split(".").pop()?.toLowerCase() || "bin";
+  const path = `${slugify(slug)}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension}`;
+  const { error } = await supabase.storage
+    .from(PROJECT_IMAGES_BUCKET)
+    .upload(path, file, { cacheControl: "31536000", contentType: file.type || undefined });
+  if (error) throw toUserError(error);
+  const { data } = supabase.storage.from(PROJECT_IMAGES_BUCKET).getPublicUrl(path);
+  return { src: data.publicUrl, alt: file.name.replace(/\.[^.]+$/, "") };
+}
+
+/** Copies the built-in example projects into an empty database. */
+export async function seedDemoProjects(): Promise<number> {
+  const rows = (demoProjectsData as Project[]).map((project, index) =>
+    draftToRow({
+      ...project,
+      published: true,
+      sortOrder: (index + 1) * 10,
+    }),
+  );
+  const { error } = await client().from("projects").insert(rows);
+  if (error) throw toUserError(error);
+  return rows.length;
+}
+
+/* ---------------------------------------------------------------- auth --- */
+
+export async function signIn(email: string, password: string): Promise<void> {
+  const { error } = await client().auth.signInWithPassword({ email: email.trim(), password });
+  if (!error) return;
+  if (/invalid login credentials/i.test(error.message)) {
+    throw new Error("Email ou mot de passe incorrect.");
+  }
+  if (/email not confirmed/i.test(error.message)) {
+    throw new Error(
+      "Cet email n'est pas confirmé. Dans Supabase, créez l'utilisateur avec « Auto Confirm User » coché.",
+    );
+  }
+  throw new Error(error.message);
+}
+
+export async function signOut(): Promise<void> {
+  await client().auth.signOut();
+}
+
+export async function currentEmail(): Promise<string | null> {
+  const { data } = await client().auth.getUser();
+  return data.user?.email ?? null;
+}
+
+/**
+ * Checks the admins table. Row level security only exposes the signed-in
+ * user's own row, so a result means "this account is allowed to edit".
+ */
+export async function currentUserIsAdmin(): Promise<boolean> {
+  const supabase = client();
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user?.email) return false;
+  const { data, error } = await supabase.from("admins").select("email").maybeSingle();
+  if (error) return false;
+  return Boolean(data);
+}

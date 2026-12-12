@@ -211,7 +211,7 @@ export default function ContactSection() {
 												name="extra"
 												type={EXTRA.kind}
 												placeholder={EXTRA.kind === 'text' ? EXTRA.placeholder : undefined}
-												className={cn(inputClass, '[color-scheme:dark]')}
+												className={cn(inputClass, '[color-scheme:light]')}
 											/>
 										)}
 									</Field>

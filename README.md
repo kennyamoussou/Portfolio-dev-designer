@@ -22,3 +22,12 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Ajouter des projets sans code
+
+Le site possède un panneau d'administration sur **`/admin`** : ajout, modification, publication,
+réordonnancement et suppression des projets, photos comprises. Les contenus sont stockés dans une
+base Supabase gratuite.
+
+La configuration (une seule fois) est décrite dans
+[`docs/CONTENU-SANS-CODE.md`](docs/CONTENU-SANS-CODE.md).

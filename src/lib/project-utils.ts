@@ -1,0 +1,178 @@
+import type { Project, ProjectImage } from "@/data/projects";
+
+/** A project as edited in the admin panel. */
+export interface ProjectDraft {
+  id?: string;
+  slug: string;
+  title: string;
+  category: string;
+  year: number | null;
+  details: { label: string; value: string }[];
+  summary: string;
+  description: string[];
+  cover: ProjectImage;
+  gallery: ProjectImage[];
+  published: boolean;
+  sortOrder: number;
+}
+
+/** A row of the public.projects table. */
+export interface ProjectRow {
+  id: string;
+  slug: string;
+  title: string;
+  category: string | null;
+  year: number | null;
+  details: unknown;
+  summary: string | null;
+  description: unknown;
+  cover: unknown;
+  gallery: unknown;
+  published: boolean | null;
+  sort_order: number | null;
+  created_at?: string | null;
+}
+
+export const FALLBACK_COVER: ProjectImage = {
+  src: "/about-photo.jpg",
+  alt: "",
+  width: 1200,
+  height: 1500,
+};
+
+/** "Kazama Tech & Cie" -> "kazama-tech-cie". */
+export function slugify(value: string): string {
+  const slug = value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+  return slug || "projet";
+}
+
+function toParagraphs(value: unknown): string[] {
+  if (Array.isArray(value)) {
+    return value
+      .filter((entry): entry is string => typeof entry === "string")
+      .map((entry) => entry.trim())
+      .filter(Boolean);
+  }
+  if (typeof value === "string") {
+    return value
+      .split(/\n\s*\n/)
+      .map((entry) => entry.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
+function toDetails(value: unknown): { label: string; value: string }[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter(
+      (entry): entry is { label: unknown; value: unknown } =>
+        typeof entry === "object" && entry !== null,
+    )
+    .map((entry) => ({
+      label: typeof entry.label === "string" ? entry.label.trim() : "",
+      value: typeof entry.value === "string" ? entry.value.trim() : "",
+    }))
+    .filter((entry) => entry.label && entry.value);
+}
+
+function toImage(value: unknown): ProjectImage | null {
+  if (typeof value !== "object" || value === null) return null;
+  const image = value as Partial<ProjectImage>;
+  if (typeof image.src !== "string" || !image.src.trim()) return null;
+  const type = image.type === "video" || image.type === "embed" ? image.type : undefined;
+  return {
+    src: image.src.trim(),
+    alt: typeof image.alt === "string" ? image.alt : "",
+    ...(type ? { type } : {}),
+    ...(typeof image.width === "number" && image.width > 0 ? { width: image.width } : {}),
+    ...(typeof image.height === "number" && image.height > 0 ? { height: image.height } : {}),
+  };
+}
+
+function toYear(value: unknown): number | null {
+  const year = typeof value === "string" ? Number(value) : value;
+  return typeof year === "number" && Number.isFinite(year) ? year : null;
+}
+
+/** Database row -> the shape used by the portfolio components. */
+export function rowToProject(row: ProjectRow): Project {
+  const gallery = Array.isArray(row.gallery)
+    ? row.gallery.map(toImage).filter((image): image is ProjectImage => image !== null)
+    : [];
+  const cover = toImage(row.cover) ?? gallery[0] ?? { ...FALLBACK_COVER, alt: row.title };
+  return {
+    slug: row.slug || slugify(row.title),
+    title: row.title,
+    category: row.category?.trim() || "Projet",
+    year: toYear(row.year),
+    details: toDetails(row.details),
+    summary: row.summary ?? "",
+    description: toParagraphs(row.description),
+    cover,
+    gallery,
+  };
+}
+
+/** Database row -> the editable shape used by the admin panel. */
+export function rowToDraft(row: ProjectRow): ProjectDraft {
+  const gallery = Array.isArray(row.gallery)
+    ? row.gallery.map(toImage).filter((image): image is ProjectImage => image !== null)
+    : [];
+  return {
+    id: row.id,
+    slug: row.slug || "",
+    title: row.title,
+    category: row.category ?? "",
+    year: toYear(row.year),
+    details: toDetails(row.details),
+    summary: row.summary ?? "",
+    description: toParagraphs(row.description),
+    cover: toImage(row.cover) ?? { src: "", alt: "", width: 1600, height: 1200 },
+    gallery,
+    published: row.published ?? true,
+    sortOrder: row.sort_order ?? 0,
+  };
+}
+
+/** Editable draft -> the columns stored in the database. */
+export function draftToRow(draft: ProjectDraft) {
+  return {
+    slug: slugify(draft.slug || draft.title),
+    title: draft.title.trim(),
+    category: draft.category.trim() || "Projet",
+    year: toYear(draft.year),
+    details: draft.details
+      .map((detail) => ({ label: detail.label.trim(), value: detail.value.trim() }))
+      .filter((detail) => detail.label && detail.value),
+    summary: draft.summary.trim(),
+    description: draft.description.map((entry) => entry.trim()).filter(Boolean),
+    cover: toImage(draft.cover),
+    gallery: draft.gallery.map(toImage).filter((image): image is ProjectImage => image !== null),
+    published: draft.published,
+    sort_order: draft.sortOrder,
+  };
+}
+
+/** Natural size of an image, used so the grid keeps the right proportions. */
+export function readImageSize(src: string): Promise<{ width: number; height: number }> {
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => resolve({ width: image.naturalWidth, height: image.naturalHeight });
+    image.onerror = () => resolve({ width: 0, height: 0 });
+    image.src = src;
+  });
+}
+
+/** Turns any thrown value into a sentence that can be shown to the site owner. */
+export function errorMessage(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  if (typeof error === "string") return error;
+  return "Une erreur inattendue est survenue.";
+}

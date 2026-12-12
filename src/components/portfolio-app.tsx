@@ -4,7 +4,6 @@ import ContactSection from '@/components/contact-section';
 import FaqSection from '@/components/faq-section';
 import IntroSection from '@/components/intro-section';
 import PhotographyHero from '@/components/photography-hero';
-import PixelCursor from '@/components/pixel-cursor';
 import ProcessSection from '@/components/process-section';
 import ProjectModal from '@/components/project-modal';
 import SiteFooter from '@/components/site-footer';
@@ -41,10 +40,9 @@ export default function App() {
       <SiteFooter />
 
       <ProjectModal index={openProject} onClose={closeProject} onNavigate={setOpenProject} />
-      <PixelCursor />
 
       {/* Film grain over the whole site */}
-      <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 z-[60] opacity-[0.07]" />
+      <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 z-[60] opacity-[0.035]" />
     </>
   );
 }
