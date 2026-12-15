@@ -18,7 +18,21 @@ function client() {
   return supabase;
 }
 
-function toUserError(error: { code?: string; message: string }): Error {
+function isNetworkError(error: { message?: string; name?: string }): boolean {
+  return (
+    error.name === "AuthRetryableFetchError" ||
+    /failed to fetch|fetch failed|networkerror|network request failed|load failed/i.test(
+      error.message ?? "",
+    )
+  );
+}
+
+function toUserError(error: { code?: string; message: string; name?: string }): Error {
+  if (isNetworkError(error)) {
+    return new Error(
+      "Impossible de joindre Supabase. Vérifiez votre connexion Internet puis réessayez.",
+    );
+  }
   if (error.code === "23505") {
     return new Error(
       "Ce slug est déjà utilisé par un autre projet. Choisissez-en un autre (ou modifiez le titre).",
@@ -133,6 +147,11 @@ export async function seedDemoProjects(): Promise<number> {
 export async function signIn(email: string, password: string): Promise<void> {
   const { error } = await client().auth.signInWithPassword({ email: email.trim(), password });
   if (!error) return;
+  if (isNetworkError(error)) {
+    throw new Error(
+      "Impossible de joindre Supabase. Vérifiez votre connexion Internet puis réessayez.",
+    );
+  }
   if (/invalid login credentials/i.test(error.message)) {
     throw new Error("Email ou mot de passe incorrect.");
   }
@@ -154,13 +173,18 @@ export async function currentEmail(): Promise<string | null> {
 }
 
 /**
- * Checks the admins table. Row level security only exposes the signed-in
- * user's own row, so a result means "this account is allowed to edit".
+ * Checks the admins table. `is_admin()` runs with elevated rights, so a `true`
+ * result proves this account is allowed to edit even if the table's own RLS
+ * policy hides the row. Falls back to reading the row directly.
  */
 export async function currentUserIsAdmin(): Promise<boolean> {
   const supabase = client();
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user?.email) return false;
+
+  const rpc = await supabase.rpc("is_admin");
+  if (!rpc.error) return rpc.data === true;
+
   const { data, error } = await supabase.from("admins").select("email").maybeSingle();
   if (error) return false;
   return Boolean(data);

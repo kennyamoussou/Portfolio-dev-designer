@@ -30,4 +30,6 @@ réordonnancement et suppression des projets, photos comprises. Les contenus son
 base Supabase gratuite.
 
 La configuration (une seule fois) est décrite dans
-[`docs/CONTENU-SANS-CODE.md`](docs/CONTENU-SANS-CODE.md).
+[`docs/CONTENU-SANS-CODE.md`](docs/CONTENU-SANS-CODE.md). Le fichier
+[`supabase/setup.sql`](supabase/setup.sql) crée les tables, les règles de sécurité et les droits
+d'accès ; il est sans risque à relancer.

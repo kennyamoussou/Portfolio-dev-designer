@@ -99,6 +99,18 @@ create policy "admins can delete projects"
   on public.projects for delete to authenticated
   using (public.is_admin());
 
+-- ----------------------------------------------------------------------------
+-- 2b. Droits de base pour l'API
+-- ----------------------------------------------------------------------------
+-- Supabase les accorde normalement par défaut ; on les répète ici pour que le
+-- script répare aussi les projets créés sans ces droits. Les règles RLS
+-- ci-dessus restent seules responsables du filtrage des lignes.
+
+grant usage on schema public to anon, authenticated;
+grant select on table public.projects to anon;
+grant select, insert, update, delete on table public.projects to authenticated;
+grant select on table public.admins to authenticated;
+
 -- Met à jour updated_at à chaque sauvegarde.
 create or replace function public.touch_updated_at()
 returns trigger

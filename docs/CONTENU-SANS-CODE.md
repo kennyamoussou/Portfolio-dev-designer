@@ -25,8 +25,8 @@ affichés.
    contenu et collez-le dans l'éditeur.
 3. Cliquez sur **Run**.
 
-Le script crée la table `projects`, la table `admins`, les règles d'accès et le dossier de stockage
-`projects` pour les images. Il peut être relancé sans risque.
+Le script crée la table `projects`, la table `admins`, les règles d'accès, les droits de base
+pour l'API et le dossier de stockage `projects` pour les images. Il peut être relancé sans risque.
 
 ## 3. Créer votre compte de connexion
 
@@ -50,8 +50,9 @@ insert into public.admins (email) values ('vous@exemple.com');
 
 ## 5. Relier le site à Supabase
 
-1. Dans Supabase : **Project Settings** → **API**.
-2. Copiez **Project URL** et la clé **anon public** (jamais la clé `service_role`).
+1. Dans Supabase : **Project Settings** → **API** (ou **API Keys**).
+2. Copiez **Project URL** et la clé **anon public** — ou la clé **publishable**
+   (`sb_publishable_…`) sur les projets récents. N'utilisez jamais la clé `service_role` / `secret`.
 3. En local, créez un fichier `.env.local` à la racine du projet :
 
 ```sh
@@ -116,7 +117,8 @@ Supabase de temps en temps, ou passez au plan payant.
 | `/admin` affiche « Un dernier réglage »      | Variables `VITE_SUPABASE_*` absentes        | Ajoutez-les dans `.env.local`, **redémarrez** `npm run dev`.  |
 | « Email ou mot de passe incorrect »          | Mauvais identifiants, ou email non confirmé | Recréez l'utilisateur avec **Auto Confirm User**.             |
 | « Accès refusé » après connexion             | Email absent de `public.admins`             | Exécutez l'`insert` de l'étape 4.                             |
-| « Action refusée : droits d'administration » | Règles RLS / email non autorisé             | Vérifiez `public.admins`, puis relancez `supabase/setup.sql`. |
+| « Action refusée : droits d'administration » | Règles RLS / email non autorisé      | Vérifiez `public.admins`, puis relancez `supabase/setup.sql`. |
+| « permission denied for table projects »     | Droits de table manquants                    | Relancez `supabase/setup.sql` (il accorde les droits de base). |
 | « Ce slug est déjà utilisé »                 | Deux projets avec la même URL               | Modifiez le champ **Slug** du projet.                         |
 | Les images ne s'envoient pas                 | Bucket ou règles Storage manquants          | Relancez `supabase/setup.sql`.                                |
 | Le site montre encore les exemples           | Aucun projet publié, ou variables absentes  | Publiez un projet et rechargez la page.                       |
@@ -125,9 +127,10 @@ Supabase de temps en temps, ou passez au plan payant.
 
 ## Notes techniques
 
-- Le panneau n'utilise que la clé publique `anon` ; toute la sécurité repose sur les règles
-  **Row Level Security** de `supabase/setup.sql` (lecture publique des projets publiés, écriture
-  réservée aux emails de `public.admins`).
+- Le panneau n'utilise que la clé publique `anon` / `publishable` ; toute la sécurité repose sur les
+  règles **Row Level Security** de `supabase/setup.sql` (lecture publique des projets publiés,
+  écriture réservée aux emails de `public.admins`). Le script accorde aussi les droits de table
+  nécessaires à l'API.
 - Pensez à désactiver **Allow new users to sign up** dans _Authentication_ pour empêcher toute
   création de compte non désirée.
 - Supprimer un projet ne supprime pas ses fichiers dans Storage (ils restent dans le bucket
