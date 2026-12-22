@@ -47,8 +47,8 @@ export default function SetupNotice() {
         <li>
           <span className="mr-2 text-stone">05</span> Dans <em>Settings → API</em>, copiez l'URL du
           projet et la clé <em>anon public</em>, puis ajoutez-les au fichier{" "}
-          <code className="text-paper">.env.local</code> (et dans les réglages Lovable pour le site
-          en ligne) :
+          <code className="text-paper">.env.local</code> (et dans les variables d'environnement de
+          votre hébergeur pour le site en ligne) :
           <code className="mt-2 block overflow-x-auto whitespace-pre border border-line bg-black/5 p-3 text-xs text-paper/90">
             {`VITE_SUPABASE_URL=https://xxxx.supabase.co\nVITE_SUPABASE_ANON_KEY=eyJ...`}
           </code>

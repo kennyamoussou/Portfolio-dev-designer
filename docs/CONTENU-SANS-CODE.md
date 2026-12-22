@@ -60,8 +60,8 @@ VITE_SUPABASE_URL=https://xxxxxxxxxxxx.supabase.co
 VITE_SUPABASE_ANON_KEY=eyJhbGciOi...
 ```
 
-4. Pour le site en ligne, ajoutez les **deux mêmes variables** dans les réglages du projet Lovable
-   (section _Environment variables_ / _Secrets_), puis redéployez.
+4. Pour le site en ligne, ajoutez les **deux mêmes variables** dans les réglages de votre
+   hébergeur (section _Environment variables_ / _Secrets_), puis redéployez.
 
 > Ces deux valeurs sont publiques par conception : la clé `anon` ne donne aucun droit d'écriture
 > sans être connecté en tant qu'administrateur. Ne mettez **jamais** la clé `service_role` dans le
