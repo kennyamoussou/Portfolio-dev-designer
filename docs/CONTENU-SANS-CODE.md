@@ -73,32 +73,48 @@ Lancez le site (`npm run dev`), ouvrez **`/admin`** et connectez-vous avec l'ema
 de l'étape 3.
 
 Au premier chargement, la base est vide : cliquez sur **« Importer les projets d'exemple »** pour
-récupérer les 5 projets du modèle, ou créez directement votre premier projet.
+récupérer les projets de `src/data/projects.json` (les 3 projets actuels), ou créez directement
+votre premier projet.
 
 ---
 
 ## Utiliser le panneau au quotidien
 
-| Action                            | Comment                                                                                                                                         |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ajouter un projet**             | Bouton **+ Nouveau projet**, puis renseignez le titre, la catégorie, le résumé, la description et la couverture.                                |
-| **Ajouter des photos**            | Dans le formulaire, **Choisir un fichier** (couverture) ou **Ajouter des fichiers** (galerie). Les fichiers sont envoyés dans Supabase Storage. |
-| **Utiliser une image en ligne**   | Collez son URL dans le champ prévu (couverture ou galerie).                                                                                     |
-| **Vidéo ou lecteur**              | Ajoutez le fichier vidéo, ou collez un lien YouTube / Vimeo puis choisissez le type **Lecteur**.                                                |
-| **Mettre un projet en brouillon** | Décochez « Afficher ce projet sur le site », ou utilisez **Dépublier** dans la liste.                                                           |
-| **Changer l'ordre**               | Flèches **↑** / **↓** à droite de chaque projet.                                                                                                |
-| **Modifier / supprimer**          | Boutons **Modifier** et **Supprimer** dans la liste.                                                                                            |
+Le panneau s'organise en deux colonnes : la **liste des projets** à gauche (avec les compteurs
+« à publier » et « en ligne ») et l'**éditeur** du projet sélectionné à droite.
 
-La description accepte plusieurs paragraphes : laissez **une ligne vide** entre chacun.
+| Action                              | Comment                                                                                                                                                                                                 |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Importer les exemples**           | Bouton **Importer les projets d'exemple** dans la colonne de gauche : ajoute à la base les exemples du modèle qui n'y sont pas encore (DMBTP, Zéphyr, Freelancia), en publié. Les projets existants de même adresse ne sont pas modifiés. |
+| **Ajouter un projet**               | Bouton **+ Nouveau projet** : un brouillon « Sans titre — À compléter » apparaît dans la liste. Renseignez le titre, la catégorie et la photo principale ; la mention « Il manque : … » sous le titre indique les champs obligatoires encore vides. |
+| **Enregistrer sans publier**        | Les saisies sont **enregistrées automatiquement dans le navigateur** (indicateur « Enregistré »). Pour conserver le projet dans la base sans l'afficher sur le site, cliquez sur **Enregistrer le brouillon**. |
+| **Publier**                         | Bouton **Publier sur le site**, en haut de l'éditeur : le projet (ou la modification) devient visible dans la section « Travaux ».                                                                         |
+| **Retirer temporairement**          | Bouton **Retirer du site**, en bas de l'éditeur : le projet redevient un brouillon « à publier », sans être supprimé.                                                                                     |
+| **Ajouter des photos**              | Glissez vos fichiers dans « Ajoutez les photos et vidéos du projet », ou cliquez sur **Choisir des fichiers**. Formats JPG, PNG ou WebP ; chaque photo est réduite à 1920 px de large et convertie en WebP automatiquement avant l'envoi. |
+| **Ajouter une vidéo**               | Glissez un fichier MP4 ou WebM de **20 Mo maximum**, ou collez un lien dans le champ prévu : YouTube, Vimeo, Dailymotion, Loom, Streamable, Google Drive et fichiers `.mp4` sont reconnus et transformés en lecteur intégré. |
+| **Changer l'ordre de la galerie**   | Flèches **←** / **→** sur chaque média de la galerie.                                                                                                                                                    |
+| **Changer l'ordre des projets**     | Flèches **↑** / **↓** à droite de chaque projet dans la liste.                                                                                                                                          |
+| **Infos complémentaires**           | Bouton **+ Ajouter une info** (Client, Rôle, Livrables, Outils…) : les lignes vides ne sont pas enregistrées.                                                                                            |
+| **Supprimer**                       | Bouton **Supprimer le projet** en bas de l'éditeur, avec confirmation. Les photos déjà envoyées restent dans Supabase Storage.                                                                            |
 
-Un projet contient aussi des **détails** libres (Client, Rôle, Livrables, Outils…). Supprimez une
-ligne avec ✕, ajoutez-en une avec « + Ajouter un détail ».
+La description accepte plusieurs paragraphes : laissez **une ligne vide** entre chacun. L'accroche
+(résumé), la description, l'année, le lien vers le site et les infos complémentaires sont
+facultatifs.
+
+> Les modifications « enregistrées automatiquement » vivent dans le navigateur (stockage local) :
+> elles survivent à la fermeture de l'onglet mais restent propres à ce navigateur. Cliquez sur
+> **Publier sur le site** ou **Enregistrer le brouillon** pour les confier à Supabase et les
+> retrouver depuis n'importe quel appareil.
 
 ---
 
 ## Comprendre ce qui s'affiche sur le site
 
-- Base Supabase configurée **et** contenant au moins un projet publié → le site affiche ces projets.
+- Base Supabase configurée **et** contenant au moins un projet publié → le site affiche ces
+  projets **à la place** des exemples. Dès le premier projet publié, les projets d'exemple
+  (DMBTP, Zéphyr, Freelancia) disparaissent donc du site s'ils n'ont pas été importés dans la
+  base : le bouton **« Importer les projets d'exemple »**, toujours présent dans la colonne de
+  gauche de `/admin`, les ajoute sans jamais écraser un projet qui a déjà la même adresse (slug).
 - Base vide → les **projets d'exemple** du fichier `src/data/projects.json` restent visibles (le
   panneau le rappelle). Cela évite un site vide avant le premier ajout.
 - Base injoignable (projet Supabase en pause, réseau, variables absentes) → le site affiche aussi
@@ -119,9 +135,11 @@ Supabase de temps en temps, ou passez au plan payant.
 | « Accès refusé » après connexion             | Email absent de `public.admins`             | Exécutez l'`insert` de l'étape 4.                             |
 | « Action refusée : droits d'administration » | Règles RLS / email non autorisé      | Vérifiez `public.admins`, puis relancez `supabase/setup.sql`. |
 | « permission denied for table projects »     | Droits de table manquants                    | Relancez `supabase/setup.sql` (il accorde les droits de base). |
-| « Ce slug est déjà utilisé »                 | Deux projets avec la même URL               | Modifiez le champ **Slug** du projet.                         |
+| « Un autre projet utilise déjà cette adresse (slug) » | Deux projets avec le même titre | Modifiez légèrement le **Titre du projet** de l'un des deux.    |
 | Les images ne s'envoient pas                 | Bucket ou règles Storage manquants          | Relancez `supabase/setup.sql`.                                |
+| « La base Supabase refuse l'accès aux tables (droits SQL manquants) » | `setup.sql` a été exécuté avant l'ajout des droits `GRANT` | Ouvrez Supabase → **SQL Editor** → recollez tout `supabase/setup.sql` → **Run**, puis rechargez `/admin`. Vos données ne sont pas touchées. |
 | Le site montre encore les exemples           | Aucun projet publié, ou variables absentes  | Publiez un projet et rechargez la page.                       |
+| Une saisie a disparu                         | Brouillon local effacé, ou autre navigateur | Cliquez sur **Enregistrer le brouillon** / **Publier sur le site** pour sauvegarder dans Supabase |
 
 ---
 

@@ -2,22 +2,32 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const field =
-  "w-full border border-line bg-transparent px-3 py-2 text-sm text-paper outline-none transition-colors placeholder:text-stone/70 focus:border-accent";
+  "w-full border border-line bg-transparent px-3 py-2 text-sm text-paper outline-none transition-colors placeholder:text-stone/70 focus:border-accent disabled:opacity-50";
 
 export function Field({
   label,
   hint,
+  htmlFor,
   children,
   className,
 }: {
   label: string;
   hint?: string;
+  /** When given, the label is linked to the control with this id. */
+  htmlFor?: string;
   children: ReactNode;
   className?: string;
 }) {
+  const labelClass = "text-[11px] uppercase tracking-[0.18em] text-stone";
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <span className="text-[11px] uppercase tracking-[0.18em] text-stone">{label}</span>
+      {htmlFor ? (
+        <label htmlFor={htmlFor} className={labelClass}>
+          {label}
+        </label>
+      ) : (
+        <span className={labelClass}>{label}</span>
+      )}
       {children}
       {hint ? <span className="text-[11px] leading-relaxed text-stone">{hint}</span> : null}
     </div>
@@ -30,14 +40,6 @@ export function TextInput({ className, ...props }: ComponentProps<"input">) {
 
 export function TextArea({ className, ...props }: ComponentProps<"textarea">) {
   return <textarea className={cn(field, "min-h-24 resize-y", className)} {...props} />;
-}
-
-export function Select({ className, children, ...props }: ComponentProps<"select">) {
-  return (
-    <select className={cn(field, "cursor-pointer appearance-none bg-ink", className)} {...props}>
-      {children}
-    </select>
-  );
 }
 
 type Variant = "primary" | "secondary" | "danger" | "ghost";

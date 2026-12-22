@@ -8,6 +8,7 @@ import {
   type ProjectDraft,
   type ProjectRow,
 } from "@/lib/project-utils";
+import { optimizeImage } from "@/lib/image-optimizer";
 import { getSupabase } from "@/lib/supabase";
 
 export const PROJECT_IMAGES_BUCKET = "projects";
@@ -27,7 +28,14 @@ function isNetworkError(error: { message?: string; name?: string }): boolean {
   );
 }
 
-function toUserError(error: { code?: string; message: string; name?: string }): Error {
+/**
+ * Turns Supabase errors into actionable French messages.
+ * - "permission denied" (42501) means the SQL grants are missing (setup.sql
+ *   was not run since the grants were added): tell the admin to re-run it.
+ * - a row-level security refusal means the connected account is not in
+ *   public.admins.
+ */
+export function toUserError(error: { code?: string; message: string; name?: string }): Error {
   if (isNetworkError(error)) {
     return new Error(
       "Impossible de joindre Supabase. Vérifiez votre connexion Internet puis réessayez.",
@@ -35,15 +43,21 @@ function toUserError(error: { code?: string; message: string; name?: string }): 
   }
   if (error.code === "23505") {
     return new Error(
-      "Ce slug est déjà utilisé par un autre projet. Choisissez-en un autre (ou modifiez le titre).",
+      "Un autre projet utilise déjà cette adresse (slug). Modifiez légèrement le titre de l'un des deux projets.",
     );
   }
-  if (error.code === "42501" || /row-level security/i.test(error.message)) {
+  const message = error.message ?? "";
+  if (error.code === "42501" || /row-level security/i.test(message)) {
+    if (/permission denied/i.test(message)) {
+      return new Error(
+        "La base Supabase refuse l'accès aux tables (droits SQL manquants). Exécutez à nouveau supabase/setup.sql dans Supabase → SQL Editor → Run, puis rechargez cette page.",
+      );
+    }
     return new Error(
       "Action refusée : ce compte n'a pas les droits d'administration. Vérifiez votre email dans la table public.admins (voir supabase/setup.sql).",
     );
   }
-  return new Error(error.message);
+  return new Error(message);
 }
 
 /** Projects displayed on the public site (published only). */
@@ -79,14 +93,16 @@ async function nextSortOrder(): Promise<number> {
   return last + 10;
 }
 
-export async function createProject(draft: ProjectDraft): Promise<void> {
+/** Creates a project and returns its new database id. */
+export async function createProject(draft: ProjectDraft): Promise<string> {
   const supabase = client();
   const payload = draftToRow({
     ...draft,
     sortOrder: draft.sortOrder || (await nextSortOrder()),
   });
-  const { error } = await supabase.from("projects").insert(payload);
+  const { data, error } = await supabase.from("projects").insert(payload).select("id").single();
   if (error) throw toUserError(error);
+  return (data as { id: string }).id;
 }
 
 export async function updateProject(id: string, draft: ProjectDraft): Promise<void> {
@@ -115,20 +131,30 @@ export async function saveProjectOrder(items: { id: string; sortOrder: number }[
   if (failed) throw toUserError(failed);
 }
 
-/** Uploads a project photo or video to the public "projects" storage bucket. */
+/**
+ * Uploads a project photo or video to the public "projects" storage bucket.
+ * Photos (JPG, PNG, WebP) are resized and converted to WebP in the browser
+ * first; videos are sent untouched.
+ */
 export async function uploadProjectImage(file: File, slug: string): Promise<ProjectImage> {
   const supabase = client();
-  const extension = file.name.split(".").pop()?.toLowerCase() || "bin";
+  const prepared = file.type.startsWith("image/") ? await optimizeImage(file) : file;
+  const extension = prepared.name.split(".").pop()?.toLowerCase() || "bin";
   const path = `${slugify(slug)}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension}`;
   const { error } = await supabase.storage
     .from(PROJECT_IMAGES_BUCKET)
-    .upload(path, file, { cacheControl: "31536000", contentType: file.type || undefined });
+    .upload(path, prepared, { cacheControl: "31536000", contentType: prepared.type || undefined });
   if (error) throw toUserError(error);
   const { data } = supabase.storage.from(PROJECT_IMAGES_BUCKET).getPublicUrl(path);
-  return { src: data.publicUrl, alt: file.name.replace(/\.[^.]+$/, "") };
+  return { src: data.publicUrl, alt: prepared.name.replace(/\.[^.]+$/, "") };
 }
 
-/** Copies the built-in example projects into an empty database. */
+/**
+ * Adds the built-in example projects that are not in the database yet, as
+ * published projects. Existing projects (same slug) are left untouched, so
+ * this never overwrites a project edited in the admin. Returns how many
+ * examples were added.
+ */
 export async function seedDemoProjects(): Promise<number> {
   const rows = (demoProjectsData as Project[]).map((project, index) =>
     draftToRow({
@@ -137,9 +163,12 @@ export async function seedDemoProjects(): Promise<number> {
       sortOrder: (index + 1) * 10,
     }),
   );
-  const { error } = await client().from("projects").insert(rows);
+  const { data, error } = await client()
+    .from("projects")
+    .upsert(rows, { onConflict: "slug", ignoreDuplicates: true })
+    .select("id");
   if (error) throw toUserError(error);
-  return rows.length;
+  return (data ?? []).length;
 }
 
 /* ---------------------------------------------------------------- auth --- */

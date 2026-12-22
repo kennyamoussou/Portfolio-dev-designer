@@ -6,10 +6,11 @@ import { COPY, SITE } from '@/data/site';
 import { cn } from '@/lib/utils';
 
 /**
- * Optional form backend (Formspree, Basin, your own API…). While it is empty,
- * submitting opens the visitor's mail app with the request pre-filled.
+ * Optional form backend (Formspree, Basin, your own API…), set with
+ * VITE_FORM_ENDPOINT in `.env.local`. While it is empty, submitting opens the
+ * visitor's mail app with the request pre-filled.
  */
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = ((import.meta.env.VITE_FORM_ENDPOINT as string | undefined) ?? '').trim();
 
 const SESSION_TYPES = COPY.contact.sessionTypes;
 const EXTRA = COPY.contact.extraField;
@@ -164,7 +165,7 @@ export default function ContactSection() {
 							<form noValidate onSubmit={onSubmit} className="grid gap-8 p-6 md:p-10">
 								<div className="grid gap-8 md:grid-cols-2">
 									<Field label="Nom" htmlFor="name" error={errors.name}>
-										<input id="name" name="name" autoComplete="name" placeholder="Camille Martin" className={inputClass} />
+										<input id="name" name="name" autoComplete="name" placeholder="Votre nom" className={inputClass} />
 									</Field>
 									<Field label="E-mail" htmlFor="email" error={errors.email}>
 										<input
@@ -172,7 +173,7 @@ export default function ContactSection() {
 											name="email"
 											type="email"
 											autoComplete="email"
-											placeholder="camille@mail.fr"
+											placeholder="vous@exemple.fr"
 											className={inputClass}
 										/>
 									</Field>

@@ -1,9 +1,9 @@
 import mediaData from './media.json';
 
 /**
- * Photos of the hero, the "À propos" portrait and the testimonials.
- * Generated from the images/ folders by scripts/prepare-images.mjs —
- * drop new photos in images/ and run that script instead of editing media.json.
+ * Photos of the hero (project screenshots), the "À propos" portrait and the
+ * testimonials. Edit `media.json` directly: paths are relative to `public/`
+ * (e.g. `/projets/dmbtp/site-01-accueil.webp`).
  */
 export interface MediaImage {
 	src: string;

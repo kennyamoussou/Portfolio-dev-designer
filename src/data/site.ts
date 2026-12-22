@@ -1,5 +1,4 @@
-// All the site copy in one place — placeholder content to replace with the
-// photographer's real details.
+// All the site copy in one place — personal details of the dev-designer.
 
 /**
  * Colour theme. `accent: null` = pure black & white. Otherwise the accent
@@ -44,7 +43,7 @@ export type ExtraField =
 export const COPY = {
 	hero: {
 		label: '[Portfolio]',
-		tagline: 'Sites WordPress, design, front-end. cinq projets pour entrer dans l’atelier.',
+		tagline: 'Sites WordPress, design, front-end. Trois projets pour entrer dans l’atelier.',
 	},
 	intro: {
 		label: '[01] — Studio',
@@ -73,7 +72,7 @@ export const COPY = {
 	},
 	testimonials: {
 		label: '[05] — Ils en parlent',
-		rating: '4/5 · 10 avis',
+		rating: '5/5 · 1 avis',
 	},
 	faq: {
 		label: '[06] — FAQ',
@@ -108,10 +107,10 @@ export const NAV = [
 ];
 
 export const STATS = [
-	{ value: '10+', label: 'Sites livrés' },
-	{ value: '1', label: 'Années d’expérience' },
-	{ value: '4/5', label: 'Note moyenne clients' },
-	{ value: '2 sem.', label: 'Délai moyen' },
+	{ value: '3', label: 'Projets livrés' },
+	{ value: '1', label: 'An d’expérience' },
+	{ value: '4 sem.', label: 'Délai moyen' },
+	{ value: '24 h', label: 'Réponse aux demandes' },
 ];
 
 /** Services scrolling in the band under the intro (short, one or two words each) */
@@ -154,7 +153,7 @@ export const PROCESS = [
 
 export const TESTIMONIALS = [
 	{
-		quote: 'Le dev-designer a créer notre site vitrine en moin de deux semaines. Un site qui nous a permet de mettre en avant notre agence de nettoyage pour tous mes clients dans au Bénin. ',
+		quote: 'Le dev-designer a créé notre site vitrine en moins de deux semaines. Un site qui nous a permis de mettre en avant notre agence de nettoyage auprès de tous nos clients au Bénin.',
 		author: 'Carine Adjovi',
 		role: 'Fondatrice — Zéphyr',
 	},

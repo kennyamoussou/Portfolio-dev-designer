@@ -1,41 +1,61 @@
 # Electric Pixel Portfolio
 
-Créer mon portfolio avec le skill en pièce jointe
+Portfolio de **Dev-designer** (Kenny Amoussou) : webmaster, designer et développeur front-end.
+Sites WordPress, webdesign et intégration front-end sur mesure.
 
-This project was built with [Lovable](https://lovable.dev).
+Réalisé avec TanStack Start, React, Vite, Tailwind CSS et Three.js.
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/3c1a4045-00b4-4865-9d0b-946fac55784d).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Développement
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm install
+npm run dev       # serveur local (http://localhost:8080)
+npm run build     # build de production
+npm run preview   # prévisualiser le build
+npm test          # tests Vitest
+npm run lint      # ESLint
+npm run format    # formater le code avec Prettier
 ```
+
+Copier `.env.example` vers `.env.local` puis renseigner les variables utiles :
+
+| Variable                | Rôle                                                                 |
+| ----------------------- | -------------------------------------------------------------------- |
+| `VITE_SUPABASE_URL`     | URL du projet Supabase (active `/admin`)                             |
+| `VITE_SUPABASE_ANON_KEY`| Clé publique « anon » ou « publishable » de Supabase                 |
+| `VITE_SITE_URL`         | Adresse publique du site, pour `og:url`, `og:image` et `canonical`   |
+| `VITE_FORM_ENDPOINT`    | URL d'un service de formulaire (Formspree…) ; vide = envoi par e-mail |
+
+Sans Supabase, le site affiche les projets de `src/data/projects.json` et `/admin` reste inactif.
 
 ## Ajouter des projets sans code
 
-Le site possède un panneau d'administration sur **`/admin`** : ajout, modification, publication,
-réordonnancement et suppression des projets, photos comprises. Les contenus sont stockés dans une
-base Supabase gratuite.
+Le panneau d'administration sur **`/admin`** (liste des projets à gauche, éditeur à droite) permet
+d'ajouter, modifier, publier, réordonner et supprimer les projets, photos comprises : brouillons
+enregistrés automatiquement dans le navigateur, publication explicite, glisser-déposer, compression
+WebP automatique des photos et lecteurs vidéo intégrés (YouTube, Vimeo, Dailymotion, Loom,
+Streamable, Google Drive, MP4). Les contenus publiés sont stockés dans une base Supabase gratuite.
 
 La configuration (une seule fois) est décrite dans
 [`docs/CONTENU-SANS-CODE.md`](docs/CONTENU-SANS-CODE.md). Le fichier
 [`supabase/setup.sql`](supabase/setup.sql) crée les tables, les règles de sécurité et les droits
-d'accès ; il est sans risque à relancer.
+d'accès ; il est sans risque à relancer (à refaire après chaque mise à jour du schéma, par
+exemple l'ajout de la colonne `url`).
 
 ## Modifier les images des projets (code)
 
-Les images de la section « Travaux » sont rangées dans `public/projets/<projet>/` et
-référencées dans `src/data/projects.json`. La marche à suivre est décrite dans
+Les images de la section « Travaux » sont rangées dans `public/projets/<projet>/` (format WebP) et
+référencées dans `src/data/projects.json`. Les images du hero et du témoignage vivent dans
+`src/data/media.json`. La marche à suivre est décrite dans
 [`docs/IMAGES-PROJETS.md`](docs/IMAGES-PROJETS.md).
+
+## Contenu du site
+
+Tout le texte du site (accueil, sections, FAQ, contact, pied de page) est centralisé dans
+`src/data/site.ts`. Les projets sont dans `src/data/projects.json`.
+
+## Déploiement
+
+Le site est rendu côté serveur (TanStack Start) : `sitemap.xml` et `robots.txt` sont générés
+dynamiquement à partir du domaine de la requête. Renseigner `VITE_SITE_URL` dans
+l'environnement de production pour des balises de partage complètes.

@@ -1,14 +1,14 @@
 [
  {
   "slug": "dmbtp",
-  "title": "dmbtp",
+  "title": "DMBTP",
   "category": "Site vitrine",
   "year": 2026,
   "url": "https://btp.gamer.free/",
   "details": [
    {
     "label": "Client",
-    "value": "dmbtp"
+    "value": "DMBTP"
    },
    {
     "label": "Rôle",
@@ -16,7 +16,7 @@
    },
    {
     "label": "Livrables",
-    "value": "Site responsive, prise en main"
+    "value": "Site vitrine responsive, prise en main WordPress"
    },
    {
     "label": "Outils",
@@ -25,26 +25,26 @@
   ],
   "summary": "Un site vitrine clair pour une entreprise de BTP.",
   "description": [
-   "Le site vitrine a été conçu pour une entreprise de BTP, avec pour objectif un site moderne, rapide et simple à mettre à jour. Les maquettes ont été validées avant le développement, puis le site a été mis en ligne et l’équipe formée à sa gestion : ajout de réalisations avec photos, mise à jour des zones d’intervention, publication d’actualités de chantier.",
+   "Le site vitrine a été conçu pour DMBTP, une entreprise de BTP, avec pour objectif un site moderne, rapide et simple à mettre à jour. Les maquettes ont été validées avant le développement, puis le site a été mis en ligne et l’équipe formée à sa gestion : ajout de réalisations avec photos, mise à jour des zones d’intervention, publication d’actualités de chantier.",
    "Les visiteurs y trouvent rapidement les types de travaux (gros œuvre, rénovation, aménagement), les réalisations récentes, les certifications (Qualibat ou RGE, par exemple) et les moyens de demander un devis."
   ],
   "cover": {
-   "src": "/projets/dmbtp/site-01-accueil.png",
-   "alt": "Site DMBTP — page d'accueil",
+   "src": "/projets/dmbtp/site-01-accueil.webp",
+   "alt": "Site DMBTP — page d’accueil",
    "width": 1467,
    "height": 866
   },
   "gallery": [
    {
-    "src": "/projets/dmbtp/site-02-services.png",
-    "alt": "Site DMBTP — nos domaines d'expertise"
+    "src": "/projets/dmbtp/site-02-services.webp",
+    "alt": "Site DMBTP — nos domaines d’expertise"
    },
    {
-    "src": "/projets/dmbtp/site-03-a-propos.png",
+    "src": "/projets/dmbtp/site-03-a-propos.webp",
     "alt": "Site DMBTP — page À propos"
    },
    {
-    "src": "/projets/dmbtp/site-04-expertise.png",
+    "src": "/projets/dmbtp/site-04-expertise.webp",
     "alt": "Site DMBTP — plans et gros œuvre"
    }
   ]
@@ -66,43 +66,43 @@
    },
    {
     "label": "Livrables",
-    "value": "Site responsive, prise en main"
+    "value": "Site vitrine responsive, prise en main WordPress"
    },
    {
     "label": "Outils",
-    "value": "WordPress / Elementor"
+    "value": "WordPress, Elementor"
    }
   ],
-  "summary": "Site vitrine qui présente les services d'une agence de nettoyage.",
+  "summary": "Site vitrine qui présente les services d’une agence de nettoyage.",
   "description": [
-   "Ce site vitrine a été conçu pour Zéphyr, une agence de nettoyage (projet fictif), avec pour objectif un site moderne, rapide et simple à mettre à jour. Développé sous WordPress, il permet d'ajouter des réalisations avec photos, de modifier les zones d'intervention et de publier des actualités.",
+   "Ce site vitrine a été conçu pour Zéphyr, une agence de nettoyage basée à Cotonou, avec pour objectif un site moderne, rapide et simple à mettre à jour. Développé sous WordPress, il permet d’ajouter des réalisations avec photos, de modifier les zones d’intervention et de publier des actualités.",
    "Les visiteurs y trouvent rapidement les prestations (nettoyage de domiciles, de bureaux et de commerces, fin de chantier, remise en état après déménagement, canapés, matelas et tapis), les réalisations récentes et les moyens de demander un devis."
   ],
   "cover": {
-   "src": "/projets/Zephyr/cover.png",
-   "alt": "Zéphyr",
-   "width": 2000,
-   "height": 2500
+   "src": "/projets/zephyr/cover.webp",
+   "alt": "Zéphyr — nettoyage professionnel à Cotonou",
+   "width": 687,
+   "height": 1030
   },
   "gallery": [
    {
-    "src": "/projets/Zephyr/1.png",
-    "alt": "zéphyr— vue 1"
+    "src": "/projets/zephyr/1.webp",
+    "alt": "Site Zéphyr — page d’accueil"
    },
    {
-    "src": "/projets/Zephyr/2.png",
-    "alt": "zéphyr— vue 2"
+    "src": "/projets/zephyr/2.webp",
+    "alt": "Site Zéphyr — page À propos"
    },
    {
-    "src": "/projets/Zephyr/3.png",
-    "alt": "zéphyr— vue 3"
+    "src": "/projets/zephyr/3.webp",
+    "alt": "Site Zéphyr — page L’équipe"
    }
   ]
  },
  {
   "slug": "freelancia",
   "title": "Freelancia",
-  "category": "Front-end",
+  "category": "Plateforme web",
   "year": 2025,
   "url": "https://projet-freelancia.netlify.app/",
   "details": [
@@ -116,31 +116,31 @@
    },
    {
     "label": "Livrables",
-    "value": "Site responsive, prise en main"
+    "value": "Intégration responsive, mise en ligne"
    },
    {
     "label": "Outils",
     "value": "HTML / CSS / JS / Bootstrap"
    }
   ],
-  "summary": "Freelancia : site de vente de produits digitaux.",
+  "summary": "Freelancia : la plateforme qui met en relation les freelances africains et leurs clients.",
   "description": [
-   "Freelancia souhaitait une boutique en ligne moderne, rapide et simple à mettre à jour pour vendre ses templates, guides et formations. Après validation des maquettes, j’ai développé le site, avec un catalogue organisé par catégories, des fiches produits claires et une livraison automatique des fichiers après achat.",
-   "Pour que l’équipe soit autonome, j’ai assuré une formation à la gestion du site : ajout de produits, modification des prix, création de promotions et publication de pages, sans intervention technique. (Projet d'exemple, à remplacer par vos vrais projets.)"
+   "Freelancia est une plateforme qui permet aux freelances africains de proposer, vendre et encaisser leurs prestations en ligne. Le site présente la promesse de la plateforme — 4 % de commission seulement, un réseau de clients qualifiés — et invite à créer son profil de freelance.",
+   "Les pages détaillent les avantages (96 % d’honoraires conservés, paiements sécurisés par Mobile Money, virement ou carte sous 48 h), la tarification, les questions fréquentes et les freelances de confiance de la communauté. J’ai conçu les maquettes puis intégré le site en HTML, CSS, JavaScript et Bootstrap, avant sa mise en ligne sur Netlify."
   ],
   "cover": {
-   "src": "/projets/freelancia/site-01-accueil.png",
-   "alt": "Freelancia — page d'accueil",
+   "src": "/projets/freelancia/site-01-accueil.webp",
+   "alt": "Freelancia — page d’accueil",
    "width": 1176,
    "height": 667
   },
   "gallery": [
    {
-    "src": "/projets/freelancia/site-02-avantages.png",
+    "src": "/projets/freelancia/site-02-avantages.webp",
     "alt": "Freelancia — les avantages de la plateforme"
    },
    {
-    "src": "/projets/freelancia/site-03-freelances.png",
+    "src": "/projets/freelancia/site-03-freelances.webp",
     "alt": "Freelancia — les freelances de confiance"
    }
   ]

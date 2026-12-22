@@ -1,7 +1,7 @@
 import projectsData from "./projects.json";
 
 export interface ProjectImage {
-  /** Site path (/projects/assets/…) or full URL. */
+  /** Site path (/projets/… .webp) or full URL. */
   src: string;
   alt: string;
   /** Gallery only: a photo (default), an uploaded video, or a YouTube / Vimeo player URL */
@@ -28,9 +28,9 @@ export interface Project {
 }
 
 /**
- * The example projects shipped with the template. They are used as-is until
- * Supabase is configured, and stay available in the admin panel through the
- * "Importer les projets d'exemple" button.
+ * The built-in projects from `projects.json`. They are shown as-is until
+ * Supabase holds published projects, and can be re-imported from the admin
+ * panel with "Importer les projets d'exemple".
  */
 export const demoProjects = projectsData as Project[];
 
@@ -51,7 +51,7 @@ export const getProjectsSource = (): ProjectsSource => source;
 /**
  * Loads the projects stored in Supabase. When the project is not configured,
  * when the table is still empty, or when Supabase is unreachable, the built-in
- * examples stay in place so the site is never empty.
+ * `projects.json` content stays in place so the site is never empty.
  */
 export async function loadProjects(): Promise<void> {
   const env = import.meta.env;
@@ -63,7 +63,7 @@ export async function loadProjects(): Promise<void> {
     projects.splice(0, projects.length, ...stored);
     source = "supabase";
   } catch (error) {
-    console.warn("Supabase est injoignable : les projets d'exemple sont affichés.", error);
+    console.warn("Supabase est injoignable : les projets de projects.json sont affichés.", error);
   }
 }
 

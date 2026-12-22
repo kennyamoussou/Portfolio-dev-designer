@@ -2,7 +2,10 @@ import type { Project, ProjectImage } from "@/data/projects";
 
 /** A project as edited in the admin panel. */
 export interface ProjectDraft {
+  /** Database id, absent while the project only exists in this browser. */
   id?: string;
+  /** Browser-only key used to find local drafts that have no database id yet. */
+  localKey?: string;
   slug: string;
   title: string;
   category: string;
@@ -37,13 +40,81 @@ export interface ProjectRow {
 }
 
 export const FALLBACK_COVER: ProjectImage = {
-  src: "/about-photo.jpg",
+  src: "/placeholder-projet.svg",
   alt: "",
-  width: 1200,
-  height: 1500,
+  width: 1600,
+  height: 1200,
 };
 
-/** "Kazama Tech & Cie" -> "kazama-tech-cie". */
+/** Title shown in the admin list and editor while a project has no name yet. */
+export const UNTITLED_PROJECT = "Sans titre — À compléter";
+
+/** Required fields that are still empty, in the wording used by the admin. */
+export function missingFields(
+  draft: Pick<ProjectDraft, "title" | "category" | "cover">,
+): string[] {
+  const missing: string[] = [];
+  if (!draft.title.trim()) missing.push("titre");
+  if (!draft.category.trim()) missing.push("catégorie");
+  if (!draft.cover.src.trim()) missing.push("image mise en avant");
+  return missing;
+}
+
+/** Project title, or the "Sans titre — À compléter" placeholder when empty. */
+export function displayTitle(title: string): string {
+  return title.trim() || UNTITLED_PROJECT;
+}
+
+/**
+ * Trims and completes a draft before it is saved: generated slug, fallback alt
+ * texts, paragraphs without empty entries and filled-in details only. Required
+ * fields are checked separately with `missingFields`.
+ */
+export function cleanDraft(draft: ProjectDraft): ProjectDraft {
+  const title = draft.title.trim();
+  return {
+    ...draft,
+    slug: slugify(draft.slug || title),
+    title,
+    category: draft.category.trim() || "Projet",
+    url: draft.url?.trim() ?? "",
+    summary: draft.summary.trim(),
+    description: draft.description.map((entry) => entry.trim()).filter(Boolean),
+    cover: {
+      ...draft.cover,
+      src: draft.cover.src.trim(),
+      alt: draft.cover.alt.trim() || title,
+    },
+    gallery: draft.gallery
+      .filter((image) => image.src.trim())
+      .map((image) => ({
+        ...image,
+        src: image.src.trim(),
+        alt: image.alt.trim() || title,
+      })),
+    details: draft.details
+      .map((detail) => ({ label: detail.label.trim(), value: detail.value.trim() }))
+      .filter((detail) => detail.label && detail.value),
+  };
+}
+
+/** Stable representation of what a draft would store, used to detect local changes. */
+export function draftSignature(draft: ProjectDraft): string {
+  return JSON.stringify(draftToRow(draft));
+}
+
+/** Number of photos and videos (uploaded videos and embedded players) in a gallery. */
+export function galleryCounts(gallery: ProjectImage[]): { photos: number; videos: number } {
+  let photos = 0;
+  let videos = 0;
+  for (const media of gallery) {
+    if (media.type === "video" || media.type === "embed") videos += 1;
+    else photos += 1;
+  }
+  return { photos, videos };
+}
+
+/** "Studio Nova & Cie" -> "studio-nova-cie". */
 export function slugify(value: string): string {
   const slug = value
     .normalize("NFD")

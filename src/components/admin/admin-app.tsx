@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Toaster } from "sonner";
 import AuthScreen from "@/components/admin/auth-screen";
-import ProjectsPanel from "@/components/admin/projects-panel";
+import ProjectsWorkspace from "@/components/admin/projects-workspace";
 import SetupNotice, { LoadingScreen } from "@/components/admin/setup-notice";
 import { Button } from "@/components/admin/ui";
 import { currentEmail, currentUserIsAdmin, signOut } from "@/lib/projects-repository";
@@ -77,8 +77,8 @@ export default function AdminApp() {
           </header>
 
           {phase.kind === "signedIn" ? (
-            <main className="mx-auto w-full max-w-5xl px-5 py-8 md:py-10">
-              <ProjectsPanel />
+            <main className="mx-auto w-full max-w-6xl px-5 py-8 md:py-10">
+              <ProjectsWorkspace />
             </main>
           ) : (
             <main className="mx-auto w-full max-w-lg px-5 py-24 text-center">
