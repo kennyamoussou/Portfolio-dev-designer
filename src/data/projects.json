@@ -50,18 +50,19 @@
   ]
  },
  {
-  "slug": "studio-nova",
-  "title": "Studio Nova",
-  "category": "Design UI / UX",
-  "year": 2024,
+  "slug": "zephyr",
+  "title": "Zéphyr",
+  "category": "Site vitrine",
+  "year": 2026,
+  "url": "https://zephyr.free.je/",
   "details": [
    {
     "label": "Client",
-    "value": "Studio Nova"
+    "value": "Carine Adjovi"
    },
    {
     "label": "Rôle",
-    "value": "Design UI"
+    "value": "Design & intégration"
    },
    {
     "label": "Livrables",
@@ -69,89 +70,32 @@
    },
    {
     "label": "Outils",
-    "value": "Figma"
+    "value": "WordPress / Elementor"
    }
   ],
-  "summary": "Refonte de l'interface d'une application de réservation.",
+  "summary": "Site vitrine qui présente les services d'une agence de nettoyage.",
   "description": [
-   "Refonte de l'interface d'une application de réservation. Le brief : un site moderne, rapide et simple à mettre à jour.",
-   "Après les maquettes validées ensemble, j'ai développé et mis en ligne le site, puis formé l'équipe à sa gestion. (Projet d'exemple, à remplacer par vos vrais projets.)"
+   "Ce site vitrine a été conçu pour Zéphyr, une agence de nettoyage (projet fictif), avec pour objectif un site moderne, rapide et simple à mettre à jour. Développé sous WordPress, il permet d'ajouter des réalisations avec photos, de modifier les zones d'intervention et de publier des actualités.",
+   "Les visiteurs y trouvent rapidement les prestations (nettoyage de domiciles, de bureaux et de commerces, fin de chantier, remise en état après déménagement, canapés, matelas et tapis), les réalisations récentes et les moyens de demander un devis."
   ],
   "cover": {
-   "src": "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=2000&q=82&fm=jpg&fit=max",
-   "alt": "Studio Nova",
-   "width": 2000,
-   "height": 2667
-  },
-  "gallery": [
-   {
-    "src": "https://images.unsplash.com/photo-1609921212029-bb5a28e60960?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Studio Nova — vue 1"
-   },
-   {
-    "src": "https://images.unsplash.com/photo-1572044162444-ad60f128bdea?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Studio Nova — vue 2"
-   },
-   {
-    "src": "https://images.unsplash.com/photo-1547658719-da2b51169166?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Studio Nova — vue 3"
-   },
-   {
-    "src": "https://images.unsplash.com/photo-1580894908361-967195033215?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Studio Nova — vue 4"
-   }
-  ]
- },
- {
-  "slug": "le grossiste",
-  "title": "Le Grossiste",
-  "category": "Refonte",
-  "year": 2023,
-  "details": [
-   {
-    "label": "Client",
-    "value": "Le Grossiste"
-   },
-   {
-    "label": "Rôle",
-    "value": "Refonte & SEO"
-   },
-   {
-    "label": "Livrables",
-    "value": "Site responsive, prise en main"
-   },
-   {
-    "label": "Outils",
-    "value": "WordPress"
-   }
-  ],
-  "summary": "Refonte complète du site de vente de produits et de marchandises.",
-  "description": [
-   "Refonte d’un site de vente en gros de produits et de marchandises, destiné aux revendeurs et aux professionnels. Le brief : un site moderne, rapide et simple à mettre à jour, avec un catalogue facile à faire évoluer et une navigation claire pour les acheteurs..",
-   "Après validation des maquettes ensemble, j’ai développé et mis en ligne le nouveau site, puis formé l’équipe à sa gestion au quotidien : ajout de produits, mise à jour des prix et des stocks, suivi des commandes. (Projet d’exemple, à remplacer par vos vrais projets.). (Projet d'exemple, à remplacer par vos vrais projets.)"
-  ],
-  "cover": {
-   "src": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=2000&q=82&fm=jpg&fit=max",
-   "alt": "Le Grossiste",
+   "src": "/projets/Zephyr/cover.png",
+   "alt": "Zéphyr",
    "width": 2000,
    "height": 2500
   },
   "gallery": [
    {
-    "src": "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Le Grossiste     — vue 1"
+    "src": "/projets/Zephyr/1.png",
+    "alt": "zéphyr— vue 1"
    },
    {
-    "src": "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Le Grossiste — vue 2"
+    "src": "/projets/Zephyr/2.png",
+    "alt": "zéphyr— vue 2"
    },
    {
-    "src": "https://images.unsplash.com/photo-1545235617-9465d2a55698?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Le Grossiste — vue 3"
-   },
-   {
-    "src": "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Le Grossiste — vue 4"
+    "src": "/projets/Zephyr/3.png",
+    "alt": "zéphyr— vue 3"
    }
   ]
  },
