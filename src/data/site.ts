@@ -154,19 +154,9 @@ export const PROCESS = [
 
 export const TESTIMONIALS = [
 	{
-		quote: 'Le dev-designer a refait notre site vitrine en moin de deux semaines. Il est clair, rapide, et on le modifie nous-mêmes sans difficulté.',
-		author: 'Marianne Dahouenon',
-		role: 'Gérante — DMBTP',
-	},
-	{
-		quote: 'Une vraie écoute et un design soigné. Notre boutique en ligne a doublé ses commandes dès le premier mois.',
-		author: 'Boris Kpadonou',
-		role: 'Fondateur — Kazama tech',
-	},
-	{
-		quote: 'Un site qui me permet de mettre en avant mes plats et mes recttes de cuisine pour tous mes clients dans le monde.',
-		author: 'Excellence Goho',
-		role: 'Chef Cuisinié — Manger Manger',
+		quote: 'Le dev-designer a créer notre site vitrine en moin de deux semaines. Un site qui nous a permet de mettre en avant notre agence de nettoyage pour tous mes clients dans au Bénin. ',
+		author: 'Carine Adjovi',
+		role: 'Fondatrice — Zéphyr',
 	},
 ];
 

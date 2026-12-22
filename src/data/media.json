@@ -55,16 +55,8 @@
  },
  "testimonials": [
   {
-   "src": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=2000&q=82&fm=jpg&fit=max",
+   "src": "/projets/Zephyr/zephyr-monial.jpg",
    "alt": "Équipe autour d'un site vitrine"
-  },
-  {
-   "src": "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=2000&q=82&fm=jpg&fit=max",
-   "alt": "Boutique en ligne"
-  },
-  {
-   "src": "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?w=2000&q=82&fm=jpg&fit=max",
-   "alt": "Studio créatif"
   }
- ]
+]
 }
