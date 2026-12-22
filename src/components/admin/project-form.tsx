@@ -214,6 +214,17 @@ export default function ProjectForm({ initial, saving, onCancel, onSave }: Proje
                 />
               </Field>
             </div>
+            <Field
+              label="Lien vers le site"
+              hint="Optionnel — affiché comme bouton « Voir le site » sur la fiche du projet."
+            >
+              <TextInput
+                type="url"
+                value={draft.url ?? ""}
+                onChange={(event) => patch({ url: event.target.value })}
+                placeholder="https://exemple.com"
+              />
+            </Field>
           </Section>
 
           <Section title="Contenu">

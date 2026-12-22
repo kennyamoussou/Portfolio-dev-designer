@@ -19,6 +19,7 @@ function newDraft(): ProjectDraft {
     slug: "",
     category: "",
     year: new Date().getFullYear(),
+    url: "",
     details: [
       { label: "Client", value: "" },
       { label: "Rôle", value: "" },

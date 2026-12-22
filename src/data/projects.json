@@ -4,6 +4,7 @@
   "title": "dmbtp",
   "category": "Site vitrine",
   "year": 2026,
+  "url": "https://btp.gamer.free/",
   "details": [
    {
     "label": "Client",
@@ -19,7 +20,7 @@
    },
    {
     "label": "Outils",
-    "value": "WordPress"
+    "value": "WordPress, Elementor"
    }
   ],
   "summary": "Un site vitrine clair pour une entreprise de BTP.",
@@ -28,80 +29,23 @@
    "Les visiteurs y trouvent rapidement les types de travaux (gros œuvre, rénovation, aménagement), les réalisations récentes, les certifications (Qualibat ou RGE, par exemple) et les moyens de demander un devis."
   ],
   "cover": {
-   "src": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=2000&q=82&fm=jpg&fit=max",
-   "alt": "dmbtp",
-   "width": 2000,
-   "height": 1333
+   "src": "/projets/dmbtp/site-01-accueil.png",
+   "alt": "Site DMBTP — page d'accueil",
+   "width": 1467,
+   "height": 866
   },
   "gallery": [
    {
-    "src": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "dmbtp — vue 1"
+    "src": "/projets/dmbtp/site-02-services.png",
+    "alt": "Site DMBTP — nos domaines d'expertise"
    },
    {
-    "src": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "dmbtp — vue 2"
+    "src": "/projets/dmbtp/site-03-a-propos.png",
+    "alt": "Site DMBTP — page À propos"
    },
    {
-    "src": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "dmbtp — vue 3"
-   },
-   {
-    "src": "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "dmbtp — vue 4"
-   }
-  ]
- },
- {
-  "slug": "Kazama Tech",
-  "title": "Kazama Tech",
-  "category": "E-commerce",
-  "year": 2026,
-  "details": [
-   {
-    "label": "Client",
-    "value": "Kazama Tech"
-   },
-   {
-    "label": "Rôle",
-    "value": "Design & développement"
-   },
-   {
-    "label": "Livrables",
-    "value": "Site responsive, prise en main"
-   },
-   {
-    "label": "Outils",
-    "value": "WooCommerce"
-   }
-  ],
-  "summary": "Une boutique en ligne pour la vente de téléphones portables.",
-  "description": [
-   "Une boutique en ligne pourpour la vente de téléphones portables. Le brief : un site moderne, rapide et simple à mettre à jour.",
-   "Après les maquettes validées ensemble, j'ai développé et mis en ligne le site, puis formé l'équipe à sa gestion. (Projet d'exemple, à remplacer par vos vrais projets.)"
-  ],
-  "cover": {
-   "src": "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=2000&q=82&fm=jpg&fit=max",
-   "alt": "Kazama Tech",
-   "width": 2000,
-   "height": 2000
-  },
-  "gallery": [
-   {
-    "src": "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Kazama Tech— vue 1"
-   },
-   {
-    "src": "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Kazama Tech — vue 2"
-   },
-   {
-    "src": "https://images.unsplash.com/photo-1545235617-9465d2a55698?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Kazama Tech — vue 3"
-   },
-   {
-    "src": "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Kazama Tech — vue 4"
+    "src": "/projets/dmbtp/site-04-expertise.png",
+    "alt": "Site DMBTP — plans et gros œuvre"
    }
   ]
  },
@@ -216,6 +160,7 @@
   "title": "Freelancia",
   "category": "Front-end",
   "year": 2025,
+  "url": "https://projet-freelancia.netlify.app/",
   "details": [
    {
     "label": "Client",
@@ -240,27 +185,19 @@
    "Pour que l’équipe soit autonome, j’ai assuré une formation à la gestion du site : ajout de produits, modification des prix, création de promotions et publication de pages, sans intervention technique. (Projet d'exemple, à remplacer par vos vrais projets.)"
   ],
   "cover": {
-   "src": "https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=2000&q=82&fm=jpg&fit=max",
-   "alt": "Ama Photographie",
-   "width": 2000,
-   "height": 2667
+   "src": "/projets/freelancia/site-01-accueil.png",
+   "alt": "Freelancia — page d'accueil",
+   "width": 1176,
+   "height": 667
   },
   "gallery": [
    {
-    "src": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Ama Photographie — vue 1"
+    "src": "/projets/freelancia/site-02-avantages.png",
+    "alt": "Freelancia — les avantages de la plateforme"
    },
    {
-    "src": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Ama Photographie — vue 2"
-   },
-   {
-    "src": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Ama Photographie — vue 3"
-   },
-   {
-    "src": "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=2000&q=82&fm=jpg&fit=max",
-    "alt": "Ama Photographie — vue 4"
+    "src": "/projets/freelancia/site-03-freelances.png",
+    "alt": "Freelancia — les freelances de confiance"
    }
   ]
  }

@@ -44,12 +44,12 @@ export type ExtraField =
 export const COPY = {
 	hero: {
 		label: '[Portfolio]',
-		tagline: 'Sites WordPress, design, front-end. Huit images pour entrer dans l’atelier.',
+		tagline: 'Sites WordPress, design, front-end. cinq projets pour entrer dans l’atelier.',
 	},
 	intro: {
 		label: '[01] — Studio',
-		title: ['Webmaster', '& designer.'],
-		text: 'Je conçois, design et développe des sites web sur WordPress et en front-end sur mesure. Des sites clairs, rapides et faciles à gérer au quotidien.',
+		title: ['Développeur web', '& Web-designer.'],
+		text: 'Webdesign, WordPress et code sur mesure : je crée des sites clairs, rapides et faciles à gérer au quotidien.',
 		primaryCta: 'Démarrer un projet',
 		secondaryCta: 'Voir les projets',
 	},
@@ -57,7 +57,7 @@ export const COPY = {
 	work: {
 		label: '[02] — Travaux',
 		title: ['Projets', 'récents.'],
-		text: 'Sites vitrines, boutiques en ligne et interfaces. Cliquez sur un projet pour le découvrir en détail.',
+		text: 'Sites vitrines, boutiques en ligne et maquettes design. Cliquez sur un projet pour le découvrir en détail.',
 	},
 	process: {
 		label: '[03] — Processus',
@@ -116,11 +116,10 @@ export const STATS = [
 
 /** Services scrolling in the band under the intro (short, one or two words each) */
 export const SERVICES = [
-	'Sites WordPress',
-	'Webdesign',
-	'Front-end',
-	'E-commerce',
-	'UI / UX',
+	'Sites vitrines',
+	'Maquettes design',
+	'Boutique E-commerce',
+	'Landing page',
 	'Refonte',
 	'Maintenance',
 	'SEO de base',

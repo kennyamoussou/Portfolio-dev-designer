@@ -17,6 +17,8 @@ export interface Project {
   category: string;
   /** Optional — shown only when filled in. */
   year: number | null;
+  /** Optional — address of the live website, shown as a button on the project page. */
+  url?: string;
   /** Extra info (Lieu, Client…) — only the ones filled in, in the configured order. */
   details: { label: string; value: string }[];
   summary: string;
@@ -68,3 +70,13 @@ export async function loadProjects(): Promise<void> {
 /** Unsplash images accept a width; local files are served as they are. */
 export const imageUrl = (src: string, width = 1400) =>
   src.includes("images.unsplash.com") ? src.replace(/([?&])w=\d+/, `$1w=${width}`) : src;
+
+/**
+ * Address of a project's live website, ready for an <a href>.
+ * Returns null when empty; adds https:// when the protocol is missing.
+ */
+export const siteUrl = (url?: string | null): string | null => {
+  const value = url?.trim();
+  if (!value) return null;
+  return /^https?:\/\//i.test(value) ? value : `https://${value}`;
+};

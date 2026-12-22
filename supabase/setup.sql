@@ -55,6 +55,7 @@ create table if not exists public.projects (
   title text not null,
   category text not null default 'Projet',
   year integer,
+  url text,
   details jsonb not null default '[]'::jsonb,
   summary text not null default '',
   description jsonb not null default '[]'::jsonb,
@@ -65,6 +66,9 @@ create table if not exists public.projects (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Ajoute la colonne « lien vers le site » aux tables déjà créées.
+alter table public.projects add column if not exists url text;
 
 create index if not exists projects_published_sort_idx
   on public.projects (published, sort_order);

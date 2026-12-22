@@ -7,6 +7,8 @@ export interface ProjectDraft {
   title: string;
   category: string;
   year: number | null;
+  /** Address of the live website (optional). */
+  url?: string;
   details: { label: string; value: string }[];
   summary: string;
   description: string[];
@@ -23,6 +25,7 @@ export interface ProjectRow {
   title: string;
   category: string | null;
   year: number | null;
+  url?: string | null;
   details: unknown;
   summary: string | null;
   description: unknown;
@@ -112,6 +115,7 @@ export function rowToProject(row: ProjectRow): Project {
     title: row.title,
     category: row.category?.trim() || "Projet",
     year: toYear(row.year),
+    url: row.url?.trim() || undefined,
     details: toDetails(row.details),
     summary: row.summary ?? "",
     description: toParagraphs(row.description),
@@ -131,6 +135,7 @@ export function rowToDraft(row: ProjectRow): ProjectDraft {
     title: row.title,
     category: row.category ?? "",
     year: toYear(row.year),
+    url: row.url ?? "",
     details: toDetails(row.details),
     summary: row.summary ?? "",
     description: toParagraphs(row.description),
@@ -148,6 +153,7 @@ export function draftToRow(draft: ProjectDraft) {
     title: draft.title.trim(),
     category: draft.category.trim() || "Projet",
     year: toYear(draft.year),
+    url: draft.url?.trim() || null,
     details: draft.details
       .map((detail) => ({ label: detail.label.trim(), value: detail.value.trim() }))
       .filter((detail) => detail.label && detail.value),

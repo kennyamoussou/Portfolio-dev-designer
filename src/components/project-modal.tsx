@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import DecodeText from '@/components/ui/decode-text';
+import ImageLightbox from '@/components/image-lightbox';
 import PixelButton from '@/components/ui/pixel-button';
 import PixelCurtain from '@/components/ui/pixel-curtain';
 import PixelImage from '@/components/ui/pixel-image';
-import { imageUrl, projects } from '@/data/projects';
+import { imageUrl, projects, siteUrl } from '@/data/projects';
 import { cn } from '@/lib/utils';
 
 interface ProjectModalProps {
@@ -23,6 +24,8 @@ export default function ProjectModal({ index, onClose, onNavigate }: ProjectModa
 	const [covered, setCovered] = useState(true);
 	const [backdrop, setBackdrop] = useState(false);
 	const [maximized, setMaximized] = useState(false);
+	// Index of the enlarged image (cover = 0, then the gallery's images), null when closed
+	const [lightbox, setLightbox] = useState<number | null>(null);
 	const shownRef = useRef<number | null>(null);
 	const dialogRef = useRef<HTMLDivElement>(null);
 	const bodyRef = useRef<HTMLDivElement>(null);
@@ -39,6 +42,7 @@ export default function ProjectModal({ index, onClose, onNavigate }: ProjectModa
 			returnFocus.current = document.activeElement as HTMLElement | null;
 			shownRef.current = index;
 			setShown(index);
+			setLightbox(null);
 			setCovered(true);
 			later(() => {
 				setBackdrop(true);
@@ -50,6 +54,7 @@ export default function ProjectModal({ index, onClose, onNavigate }: ProjectModa
 			later(() => {
 				shownRef.current = index;
 				setShown(index);
+				setLightbox(null);
 				bodyRef.current?.scrollTo(0, 0);
 				setCovered(false);
 			}, CURTAIN_MS);
@@ -60,6 +65,7 @@ export default function ProjectModal({ index, onClose, onNavigate }: ProjectModa
 			later(() => {
 				shownRef.current = null;
 				setShown(null);
+				setLightbox(null);
 				setMaximized(false);
 				returnFocus.current?.focus({ preventScroll: true });
 			}, CURTAIN_MS + 60);
@@ -78,9 +84,10 @@ export default function ProjectModal({ index, onClose, onNavigate }: ProjectModa
 		return () => document.documentElement.classList.remove('overflow-hidden');
 	}, [isOpen]);
 
-	// Keyboard: Esc closes, arrows navigate, Tab stays inside the window
+	// Keyboard: Esc closes, arrows navigate, Tab stays inside the window.
+	// While an image is enlarged, the lightbox handles the keyboard itself.
 	useEffect(() => {
-		if (!isOpen) return;
+		if (!isOpen || lightbox !== null) return;
 		const total = projects.length;
 
 		const onKey = (event: KeyboardEvent) => {
@@ -106,7 +113,7 @@ export default function ProjectModal({ index, onClose, onNavigate }: ProjectModa
 
 		window.addEventListener('keydown', onKey);
 		return () => window.removeEventListener('keydown', onKey);
-	}, [isOpen, onClose, onNavigate]);
+	}, [isOpen, lightbox, onClose, onNavigate]);
 
 	if (shown === null) return null;
 
@@ -121,6 +128,14 @@ export default function ProjectModal({ index, onClose, onNavigate }: ProjectModa
 		['Catégorie', project.category],
 		...project.details.map((d) => [d.label, d.value]),
 	];
+	const liveUrl = siteUrl(project.url);
+
+	// Images that can be enlarged: the cover first, then the gallery's photos (videos and embeds excluded)
+	const galleryImages = project.gallery.filter((image) => !image.type || image.type === 'image');
+	const lightboxImages = [project.cover, ...galleryImages].map((image) => ({
+		src: imageUrl(image.src, 2400),
+		alt: image.alt,
+	}));
 
 	return createPortal(
 		<div className="fixed inset-0 z-[70] flex items-center justify-center p-2 md:p-6">
@@ -190,13 +205,27 @@ export default function ProjectModal({ index, onClose, onNavigate }: ProjectModa
 					<div className="grid gap-px bg-line md:grid-cols-[1fr_minmax(320px,380px)] md:grid-rows-[auto_1fr]">
 						{/* Cover */}
 						<div className="bg-ink p-3 md:col-start-1 md:row-start-1 md:p-4">
-							<PixelImage
-								key={project.cover.src}
-								src={imageUrl(project.cover.src, 1600)}
-								alt={project.cover.alt}
-								immediate
-								className="aspect-[3/2] w-full"
-							/>
+							<button
+								type="button"
+								onClick={() => setLightbox(0)}
+								aria-label={`Agrandir l'image : ${project.cover.alt || project.title}`}
+								data-cursor="Agrandir"
+								className="group relative block w-full cursor-zoom-in outline-none focus-visible:ring-1 focus-visible:ring-paper focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
+							>
+								<PixelImage
+									key={project.cover.src}
+									src={imageUrl(project.cover.src, 1600)}
+									alt={project.cover.alt}
+									immediate
+									className="aspect-[3/2] w-full"
+								/>
+								<span
+									aria-hidden="true"
+									className="pointer-events-none absolute right-2 top-2 grid h-6 w-6 place-items-center border border-paper bg-ink/80 text-[11px] text-paper transition-colors group-hover:bg-paper group-hover:text-ink"
+								>
+									⤢
+								</span>
+							</button>
 							<p className="mt-2 flex justify-between text-[10px] uppercase tracking-[0.2em] text-stone">
 								<span>{project.cover.alt}</span>
 								<span>00</span>
@@ -229,6 +258,19 @@ export default function ProjectModal({ index, onClose, onNavigate }: ProjectModa
 										</div>
 									))}
 								</dl>
+
+								{liveUrl && (
+									<a
+										href={liveUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										data-cursor="Visiter"
+										className="mt-6 flex items-center justify-between gap-3 bg-paper px-5 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-ink outline-none transition-colors hover:bg-paper/85 focus-visible:ring-1 focus-visible:ring-paper focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
+									>
+										<span>Voir le site</span>
+										<span aria-hidden="true">↗</span>
+									</a>
+								)}
 
 								<div className="mt-8 grid grid-cols-2 gap-2">
 									<PixelButton onClick={() => onNavigate(prev)} className="px-3" cursor="Précédent">
@@ -275,11 +317,25 @@ export default function ProjectModal({ index, onClose, onNavigate }: ProjectModa
 											preload="metadata"
 										/>
 									) : (
-										<PixelImage
-											src={imageUrl(image.src, wide ? 1600 : 900)}
-											alt={image.alt}
-											className={wide ? 'aspect-[16/9] w-full' : 'aspect-[4/5] w-full'}
-										/>
+										<button
+											type="button"
+											onClick={() => setLightbox(1 + galleryImages.indexOf(image))}
+											aria-label={`Agrandir l'image : ${image.alt || `${project.title} — ${pad(i + 1)}`}`}
+											data-cursor="Agrandir"
+											className="group relative block w-full cursor-zoom-in outline-none focus-visible:ring-1 focus-visible:ring-paper focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
+										>
+											<PixelImage
+												src={imageUrl(image.src, wide ? 1600 : 900)}
+												alt={image.alt}
+												className={wide ? 'aspect-[16/9] w-full' : 'aspect-[4/5] w-full'}
+											/>
+											<span
+												aria-hidden="true"
+												className="pointer-events-none absolute right-2 top-2 grid h-6 w-6 place-items-center border border-paper bg-ink/80 text-[11px] text-paper transition-colors group-hover:bg-paper group-hover:text-ink"
+											>
+												⤢
+											</span>
+										</button>
 									)}
 									<figcaption className="mt-2 flex justify-between text-[10px] uppercase tracking-[0.2em] text-stone">
 										<span>{image.alt}</span>
@@ -304,6 +360,16 @@ export default function ProjectModal({ index, onClose, onNavigate }: ProjectModa
 				{/* Pixel dissolve over the whole window */}
 				<PixelCurtain covered={covered} cols={20} rows={12} duration={CURTAIN_MS - 60} className="z-10" />
 			</div>
+
+			{lightbox !== null && lightboxImages.length > 0 && (
+				<ImageLightbox
+					title={project.title}
+					images={lightboxImages}
+					index={Math.min(lightbox, lightboxImages.length - 1)}
+					onClose={() => setLightbox(null)}
+					onNavigate={setLightbox}
+				/>
+			)}
 		</div>,
 		document.body
 	);

@@ -33,3 +33,9 @@ La configuration (une seule fois) est décrite dans
 [`docs/CONTENU-SANS-CODE.md`](docs/CONTENU-SANS-CODE.md). Le fichier
 [`supabase/setup.sql`](supabase/setup.sql) crée les tables, les règles de sécurité et les droits
 d'accès ; il est sans risque à relancer.
+
+## Modifier les images des projets (code)
+
+Les images de la section « Travaux » sont rangées dans `public/projets/<projet>/` et
+référencées dans `src/data/projects.json`. La marche à suivre est décrite dans
+[`docs/IMAGES-PROJETS.md`](docs/IMAGES-PROJETS.md).
