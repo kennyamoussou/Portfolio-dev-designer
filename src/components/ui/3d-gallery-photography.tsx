@@ -8,8 +8,7 @@ import {
 	useState,
 	type ReactNode,
 } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { useTexture } from '@react-three/drei';
+import { Canvas, useFrame, useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
 
 type ImageItem = string | { src: string; alt?: string };
@@ -383,7 +382,11 @@ function GalleryScene({
 	const callbacks = useRef({ onReady, onProgress, onComplete });
 	callbacks.current = { onReady, onProgress, onComplete };
 
-	const textures = useTexture(images.map((img) => img.src));
+	// `useTexture` from drei is just `useLoader(TextureLoader, …)` under another name.
+	const textures = useLoader(
+		THREE.TextureLoader,
+		images.map((img) => img.src)
+	);
 
 	useEffect(() => {
 		textures.forEach((texture) => {

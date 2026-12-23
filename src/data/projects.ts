@@ -44,9 +44,30 @@ export const projects: Project[] = [...demoProjects];
 export type ProjectsSource = "demo" | "supabase";
 
 let source: ProjectsSource = "demo";
+let version = 0;
+const listeners = new Set<() => void>();
 
 /** Where the currently rendered projects come from. */
 export const getProjectsSource = (): ProjectsSource => source;
+
+/**
+ * The project list can change after the portfolio is already on screen (when
+ * Supabase answers after the loading timeout). Components read the returned
+ * version with `useSyncExternalStore` to re-render with the fresh list.
+ */
+export function subscribeProjects(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export const getProjectsVersion = (): number => version;
+
+function publishProjects() {
+  version += 1;
+  for (const listener of listeners) listener();
+}
 
 /**
  * Loads the projects stored in Supabase. When the project is not configured,
@@ -62,6 +83,7 @@ export async function loadProjects(): Promise<void> {
     if (stored.length === 0) return;
     projects.splice(0, projects.length, ...stored);
     source = "supabase";
+    publishProjects();
   } catch (error) {
     console.warn("Supabase est injoignable : les projets de projects.json sont affichés.", error);
   }

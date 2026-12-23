@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useProgress } from '@react-three/drei';
 import InfiniteGallery from '@/components/ui/3d-gallery-photography';
 import DecodeText from '@/components/ui/decode-text';
 import { COPY } from '@/data/site';
 import { media } from '@/data/media';
 import { animateScrollTo } from '@/lib/scroll';
+import useTextureProgress from '@/lib/texture-progress';
 import { cn } from '@/lib/utils';
 
 type Phase = 'loading' | 'intro' | 'outro' | 'done';
@@ -63,7 +63,7 @@ export default function PhotographyHero({
 	// again when the visitor comes back up
 	const [scrolledAway, setScrolledAway] = useState(false);
 	const sectionRef = useRef<HTMLElement>(null);
-	const { progress: loadProgress } = useProgress();
+	const loadProgress = useTextureProgress();
 
 	const locked = phase === 'loading' || phase === 'intro';
 

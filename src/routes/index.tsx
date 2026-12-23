@@ -1,11 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useState } from "react";
+import BootScreen from "@/components/boot-screen";
 import { loadProjects } from "@/data/projects";
 import { THEME } from "@/data/site";
 import { absoluteUrl, SITE_URL } from "@/lib/site-meta";
 
 // The portfolio uses WebGL and browser APIs, so it renders on the client only.
-const PortfolioApp = lazy(() => import("@/components/portfolio-app"));
+const loadPortfolioApp = () => import("@/components/portfolio-app");
+const PortfolioApp = lazy(loadPortfolioApp);
+
+// Start downloading the portfolio chunk right away, in parallel with the
+// Supabase request, instead of waiting for it to finish.
+if (typeof window !== "undefined") void loadPortfolioApp();
 
 const TITLE = "Dev-designer — Webmaster, designer & développeur front-end";
 const DESCRIPTION =
@@ -58,9 +64,9 @@ function Index() {
       cancelled = true;
     };
   }, []);
-  if (!ready) return <div className="min-h-screen bg-ink" />;
+  if (!ready) return <BootScreen />;
   return (
-    <Suspense fallback={<div className="min-h-screen bg-ink" />}>
+    <Suspense fallback={<BootScreen />}>
       <PortfolioApp />
     </Suspense>
   );

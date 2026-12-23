@@ -1,41 +1,43 @@
-import { useMemo, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import ProjectList from '@/components/project-list';
 import DecodeText from '@/components/ui/decode-text';
 import PixelButton from '@/components/ui/pixel-button';
 import WorkGrid, { FIRST_PAGE, PAGE } from '@/components/work-grid';
-import { projects } from '@/data/projects';
+import { getProjectsVersion, projects, subscribeProjects } from '@/data/projects';
 import { COPY } from '@/data/site';
 import { cn } from '@/lib/utils';
 
 const ALL = 'Tous';
-// Most used categories first; only the first 4 are shown until the visitor asks for more
-const CATEGORY_COUNTS = projects.reduce<Record<string, number>>((acc, p) => {
-	acc[p.category] = (acc[p.category] ?? 0) + 1;
-	return acc;
-}, {});
-const CATEGORIES = Object.keys(CATEGORY_COUNTS).sort(
-	(a, b) => CATEGORY_COUNTS[b] - CATEGORY_COUNTS[a] || a.localeCompare(b, 'fr')
-);
 
 type View = 'grille' | 'liste';
 
 export default function WorkSection({ onOpen }: { onOpen: (index: number) => void }) {
+	// Re-render when Supabase projects replace the examples after the first paint.
+	useSyncExternalStore(subscribeProjects, getProjectsVersion, getProjectsVersion);
+
 	const [filter, setFilter] = useState(ALL);
 	const [view, setView] = useState<View>('grille');
 	const [limit, setLimit] = useState(FIRST_PAGE);
+
+	// Most used categories first; only the first 4 are shown until the visitor asks for more
+	const categoryCounts: Record<string, number> = {};
+	for (const project of projects) {
+		categoryCounts[project.category] = (categoryCounts[project.category] ?? 0) + 1;
+	}
+	const categories = Object.keys(categoryCounts).sort(
+		(a, b) => categoryCounts[b] - categoryCounts[a] || a.localeCompare(b, 'fr')
+	);
+	// If the projects changed under a selected category, fall back to “Tous”.
+	const activeFilter = filter === ALL || filter in categoryCounts ? filter : ALL;
 
 	const chooseFilter = (category: string) => {
 		setFilter(category);
 		setLimit(FIRST_PAGE);
 	};
 
-	const items = useMemo(
-		() =>
-			projects
-				.map((project, index) => ({ project, index }))
-				.filter(({ project }) => filter === ALL || project.category === filter),
-		[filter]
-	);
+	const items = projects
+		.map((project, index) => ({ project, index }))
+		.filter(({ project }) => activeFilter === ALL || project.category === activeFilter);
 	const visible = items.slice(0, limit);
 	const remaining = items.length - visible.length;
 
@@ -62,9 +64,9 @@ export default function WorkSection({ onOpen }: { onOpen: (index: number) => voi
 				{/* Toolbar: category filters + view switch */}
 				<div className="mb-12 mt-12 flex flex-col gap-4 border-y border-line py-4 md:mb-16 md:flex-row md:items-center md:justify-between">
 					<div role="group" aria-label="Filtrer par catégorie" className="flex flex-wrap gap-2">
-						{[ALL, ...CATEGORIES].map((category) => {
-							const count = category === ALL ? projects.length : CATEGORY_COUNTS[category];
-							const active = filter === category;
+						{[ALL, ...categories].map((category) => {
+							const count = category === ALL ? projects.length : categoryCounts[category];
+							const active = activeFilter === category;
 							return (
 								<button
 									key={category}
@@ -106,7 +108,7 @@ export default function WorkSection({ onOpen }: { onOpen: (index: number) => voi
 				</div>
 
 				{/* Re-mount on change so every card replays its pixel reveal */}
-				<div key={`${view}-${filter}`}>
+				<div key={`${view}-${activeFilter}`}>
 					{view === 'grille' ? (
 						<WorkGrid items={visible} onOpen={onOpen} />
 					) : (

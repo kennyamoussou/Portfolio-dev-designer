@@ -63,18 +63,39 @@ export default defineConfig(({ command, mode }) => {
 			dedupe: REACT_DEDUPE,
 		},
 		optimizeDeps: {
+			// Pre-bundle the heavy dependencies listed explicitly, so Vite never
+			// discovers them late and reloads the page mid-session.
 			include: [
 				'react',
 				'react-dom',
 				'react-dom/client',
 				'react/jsx-runtime',
 				'react/jsx-dev-runtime',
+				'@tanstack/react-query',
+				'@tanstack/react-router',
+				'three',
+				'@react-three/fiber',
+				'@supabase/supabase-js',
+				'sonner',
+				'clsx',
+				'tailwind-merge',
 			],
 			ignoreOutdatedRequests: true,
 		},
 		server: {
 			host: '::',
 			port: 8080,
+			// Transform the first screen while the server starts, so the first
+			// page load does not pay for it.
+			warmup: {
+				clientFiles: [
+					'./src/routes/index.tsx',
+					'./src/components/portfolio-app.tsx',
+					'./src/components/photography-hero.tsx',
+					'./src/components/work-section.tsx',
+					'./src/components/ui/3d-gallery-photography.tsx',
+				],
+			},
 			watch: {
 				awaitWriteFinish: { stabilityThreshold: 1000, pollInterval: 100 },
 			},
